@@ -54,3 +54,44 @@ filter matched the book's solution.
 ## Next
 
 A Kalman filter, which adjusts its own trust settings on every scan.
+
+
+![Session 2 plot](plots/session2.png)
+
+To be fair to the g-h filter, the Kalman filter was given the correct speed and
+never has to work it out.
+
+### Lying to the filter
+
+| What I told it | Error (RMSE) |
+|---|---|
+| The truth | 7.0 m |
+| "My start is good to 50 m" (it was 2 km off) | 141.3 m |
+| "The plane flies at 190 m/s" (it flies at 200) | 186.1 m |
+
+The wrong speed was worse because it never recovered.
+
+It reminds me of my summer research, where I added noise too small to see and
+dropped a tool wear classifier from 92.5% to 17.5% accuracy. The difference is
+that the classifier's confidence dropped when it was fooled, so there was a
+warning sign. The filter gave me none. Being confidently wrong is much worse
+than being unsure.
+
+## Run it
+
+```
+pip install numpy matplotlib
+python3 track_1d.py
+python3 track_kf.py
+```
+
+## How I learned it
+
+I'm working through Labbe's *Kalman and Bayesian Filters in Python*. When I hit
+a wall, I have Claude explain it in donkey terms. Claude also helped set up the
+scripts, and I filled in the filter equations and ran the tests. Breaking it on purpose helps me understand 
+where to look when things read incorrectly.
+
+## Next
+
+2D tracking, with speed as something the filter estimates instead of being told.
