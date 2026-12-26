@@ -27,12 +27,12 @@ position. `h` sets how much it corrects the speed.
 
 ## What went wrong
 
-I told the filter that the plane was parked ( dx=0 ) what it was really 
-going 200m/s. The error peaked at around 511m/s around 7 seconds in and took 
-about 30 seconds to settle - it ended up beign around four times worse than 
-the raw radar. Messign around with g and h taught me that fixing these 
-values always have a trade-off - High values: fast recovery but follows the 
-noise , Low Value: smooth but very slow to recover from a bad start. 
+I told the filter that the plane was parked (`dx=0`) when it was really going
+200 m/s. The error peaked at around 511 m about 7 seconds in and took about 30
+seconds to settle. It ended up being around four times worse than the raw radar.
+Messing around with g and h taught me that fixed values always have a trade-off.
+High values: fast recovery, but it follows the noise. Low values: smooth, but
+very slow to recover from a bad start.
 
 Raising g and h to 0.5 and 0.1 cut that error from 162.2 m to 36.0 m. But with the
 correct starting speed, the same settings went from 14.2 m to 24.5 m. No fixed
