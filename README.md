@@ -38,23 +38,21 @@ Raising g and h to 0.5 and 0.1 cut that error from 162.2 m to 36.0 m. But with t
 correct starting speed, the same settings went from 14.2 m to 24.5 m. No fixed
 setting won both.
 
-## Run it
+## Session 2: Kalman filter
 
-```
-pip install numpy matplotlib
-python3 track_1d.py
-```
+This filter also tracks how unsure it is, and uses that to set its own gain on
+every scan. When it's lost, the gain is near 1 and it believes the radar. As it
+gets more sure, the gain drops and one noisy reading can't throw it off.
 
-## How I learned it
+Both filters started 2 km off:
 
-I worked through Chapter 1 of Labbe's *Kalman and Bayesian Filters in Python*.
-I hit a wall several times and had Claude explain it in donkey terms until my
-filter matched the book's solution.
+| Filter | Error (RMSE) |
+|---|---|
+| Raw radar | 39.2 m |
+| g-h filter | 243.5 m |
+| Kalman filter | 7.0 m |
 
-## Next
-
-A Kalman filter, which adjusts its own trust settings on every scan.
-
+The gain went from 0.999 on the first scan to 0.039 on the last.
 
 ![Session 2 plot](plots/session2.png)
 
