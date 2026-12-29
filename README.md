@@ -75,21 +75,44 @@ that the classifier's confidence dropped when it was fooled, so there was a
 warning sign. The filter gave me none. Being confidently wrong is much worse
 than being unsure.
 
+## Session 3: 2D tracking
+
+The last filter broke when I gave it the wrong speed. This one tracks x, y, and
+the speed in each direction. The radar only sees position, so the filter has to
+work out the speeds from how the position changes.
+
+| Test | Error (RMSE) |
+|---|---|
+| Raw radar | 63.6 m |
+| Kalman filter, unsure of the speed | 22.7 m |
+| Kalman filter, sure the plane is parked | 424.1 m |
+
+I started both speeds at 0. By scan 5 it guessed -205.8 and 45.5 m/s. The real
+speeds were -200 and 50.
+
+![Session 3 plot](plots/session3.png)
+
+Both Kalman tests started with the same wrong speed. The only difference was how
+sure I told the filter it was. When it knew it could be wrong, it fixed itself in
+a few scans. When it was sure, it mostly ignored the radar and took far longer to
+catch up. A bad guess is fine as long as you admit it's a guess.
+
 ## Run it
 
 ```
 pip install numpy matplotlib
 python3 track_1d.py
 python3 track_kf.py
+python3 track_2d.py
 ```
 
 ## How I learned it
 
 I'm working through Labbe's *Kalman and Bayesian Filters in Python*. When I hit
 a wall, I have Claude explain it in donkey terms. Claude also helped set up the
-scripts, and I filled in the filter equations and ran the tests. Breaking it on purpose helps me understand 
-where to look when things read incorrectly.
+scripts, and I filled in the filter equations and ran the tests. Breaking it on
+purpose helps me understand where to look when things read incorrectly.
 
 ## Next
 
-2D tracking, with speed as something the filter estimates instead of being told.
+Range and angle readings like a real radar, and a plane that turns.
