@@ -97,6 +97,25 @@ sure I told the filter it was. When it knew it could be wrong, it fixed itself i
 a few scans. When it was sure, it mostly ignored the radar and took far longer to
 catch up. A bad guess is fine as long as you admit it's a guess.
 
+## Session 4: a real radar and a turning plane
+
+A real radar doesn't read x and y. It reads range and angle, so this version is
+an extended Kalman filter. Every scan, it works out how range and angle change
+near its best guess and uses that for the update. The plane also makes a 90
+degree turn in the middle of the flight.
+
+| Error (RMSE) | Flying straight | Turning | After the turn |
+|---|---|---|---|
+| Raw radar | 168.2 m | 150.5 m | 116.3 m |
+| Filter that expects no turns | 55.9 m | 1630.4 m | 3534.2 m |
+| Filter that expects turns | 71.7 m | 131.4 m | 60.9 m |
+
+![Session 4 plot](plots/session4.png)
+
+The filter that expects no turns is the best one while the plane flies straight.
+Then the plane turns and it loses it by more than 3 km. Letting the filter expect
+turns costs a little accuracy in a straight line, but it keeps the track.
+
 ## Run it
 
 ```
@@ -104,6 +123,7 @@ pip install numpy matplotlib
 python3 track_1d.py
 python3 track_kf.py
 python3 track_2d.py
+python3 track_ekf.py
 ```
 
 ## How I learned it
@@ -115,4 +135,4 @@ purpose helps me understand where to look when things read incorrectly.
 
 ## Next
 
-Range and angle readings like a real radar, and a plane that turns.
+Several planes at once, false alarms, and missed readings.
