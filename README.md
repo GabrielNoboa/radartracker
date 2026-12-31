@@ -4,6 +4,10 @@ After finishing my Linux project, I wanted a personal capstone built around GNC.
 This is a radar tracker in Python, using simulated data and no filtering library.
 It follows one aircraft flying toward the radar at 200 m/s from 50 km out.
 
+It started as a 1D filter and now tracks a turning plane from range and angle.
+
+![Tracking a turning plane](plots/session4.png)
+
 ## The problem
 
 Radar readings are noisy, so I can't just trust each point. But as Roger Labbe
@@ -116,6 +120,24 @@ The filter that expects no turns is the best one while the plane flies straight.
 Then the plane turns and it loses it by more than 3 km. Letting the filter expect
 turns costs a little accuracy in a straight line, but it keeps the track.
 
+## Was it just luck?
+
+Every result above uses one set of random noise. So I flew Sessions 3 and 4 again
+500 times each, with different noise every time.
+
+| Average error | Radar | Filter | 95% of runs | Filter beats radar |
+|---|---|---|---|---|
+| 2D tracking | 70.5 m | 28.2 m | 22.2 to 35.3 m | 100% |
+| Flying straight | 172.8 m | 72.1 m | 48.7 to 104.3 m | 100% |
+| Turning | 144.9 m | 124.9 m | 93.6 to 156.2 m | 85.4% |
+| After the turn | 113.8 m | 58.0 m | 42.6 to 77.6 m | 100% |
+
+![Monte Carlo plot](plots/monte_carlo.png)
+
+The filter really does work, but my Session 3 run was a lucky one. I got 22.7 m,
+and the average is 28.2 m. The turn is the weak spot: about 1 time in 7, the raw
+radar does better.
+
 ## Run it
 
 ```
@@ -124,6 +146,7 @@ python3 track_1d.py
 python3 track_kf.py
 python3 track_2d.py
 python3 track_ekf.py
+python3 monte_carlo.py
 ```
 
 ## How I learned it
